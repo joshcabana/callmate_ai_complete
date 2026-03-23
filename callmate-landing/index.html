@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CallMate AI — Your AI Receptionist. Never Miss a Call Again.</title>
+<meta name="description" content="AI-powered phone receptionist for Australian businesses. Answers calls 24/7, books appointments, and sounds like a real Aussie. Start your free 14-day trial.">
+<meta property="og:title" content="CallMate AI — AI Voice Receptionist for Australian SMBs">
+<meta property="og:description" content="Never miss another call. AI-powered phone receptionist that answers 24/7, books appointments, and sounds like a real Aussie.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/og-image.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<!-- Fonts: General Sans (display) + Satoshi (body) from Fontshare -->
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=satoshi@400,500,600,700&display=swap" rel="stylesheet">
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A2540'/%3E%3Cpath d='M8 12a3 3 0 013-3h2a3 3 0 013 3v8a3 3 0 01-3 3h-2a3 3 0 01-3-3v-8z' fill='%2300D4AA'/%3E%3Cpath d='M20 10c3 0 5 2.5 5 6s-2 6-5 6' stroke='%2300D4AA' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M20 13c1.5 0 2.5 1.2 2.5 3s-1 3-2.5 3' stroke='%2300D4AA' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CallMate AI",
+  "description": "AI-powered phone receptionist for Australian businesses",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "AUD",
+    "lowPrice": "79",
+    "highPrice": "349"
+  },
+  "creator": {
+    "@type": "SoftwareApplication",
+    "name": "Perplexity Computer",
+    "url": "https://www.perplexity.ai/computer"
+  }
+}
+</script>
+</head>
+<body>
+  <!-- Skip Link -->
+  <a href="#main" class="sr-only" style="position:absolute;top:0;left:0;z-index:9999;padding:1rem;background:var(--color-primary);color:#fff;">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a href="#" class="logo" aria-label="CallMate AI Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="var(--color-primary)"/>
+          <path d="M9 13a3 3 0 013-3h2.5a3 3 0 013 3v10a3 3 0 01-3 3H12a3 3 0 01-3-3V13z" fill="var(--color-accent)"/>
+          <path d="M22 11c3.5 0 6 3 6 7s-2.5 7-6 7" stroke="var(--color-accent)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M22 14.5c1.8 0 3 1.5 3 3.5s-1.2 3.5-3 3.5" stroke="var(--color-accent)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="logo__text">CallMate <span class="logo__ai">AI</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <ul class="nav__list" role="list">
+          <li><a href="#features" class="nav__link">Features</a></li>
+          <li><a href="#pricing" class="nav__link">Pricing</a></li>
+          <li><a href="#testimonials" class="nav__link">Testimonials</a></li>
+          <li><a href="#faq" class="nav__link">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="header__actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#cta" class="btn btn--primary btn--sm header__cta">Start Free Trial</a>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <ul role="list">
+          <li><a href="#features" class="mobile-menu__link">Features</a></li>
+          <li><a href="#pricing" class="mobile-menu__link">Pricing</a></li>
+          <li><a href="#testimonials" class="mobile-menu__link">Testimonials</a></li>
+          <li><a href="#faq" class="mobile-menu__link">FAQ</a></li>
+        </ul>
+        <button class="theme-toggle theme-toggle-mobile" data-theme-toggle-mobile aria-label="Switch theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span>Toggle theme</span>
+        </button>
+        <a href="#cta" class="btn btn--primary mobile-menu__cta">Start Free Trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+      <div class="hero__bg">
+        <img src="./assets/hero-web.jpg" alt="" loading="eager" width="1600" height="900">
+        <div class="hero__overlay"></div>
+      </div>
+      <div class="hero__content">
+        <h1 class="hero__title">Never Miss Another Call</h1>
+        <p class="hero__subtitle">AI-powered phone receptionist for Australian businesses. Answers calls 24/7, books appointments, and sounds like a real Aussie.</p>
+        <div class="hero__actions">
+          <a href="#cta" class="btn btn--accent btn--lg">Start Free Trial</a>
+          <a href="#how-it-works" class="btn btn--ghost btn--lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Watch Demo
+          </a>
+        </div>
+        <div class="hero__badges">
+          <div class="badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            Australian-owned
+          </div>
+          <div class="badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+            No lock-in contracts
+          </div>
+          <div class="badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Setup in 5 minutes
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROBLEM ==================== -->
+    <section class="section problem" id="problem">
+      <div class="container">
+        <div class="section__label">The Problem</div>
+        <h2 class="section__title">Missed calls = missed revenue</h2>
+        <p class="section__desc">Every unanswered call is a customer choosing your competitor. The numbers are brutal.</p>
+        <div class="stats-grid">
+          <div class="stat-card" data-animate>
+            <div class="stat-card__icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15.05 5A5 5 0 0 1 19 8.95M15.05 1A9 9 0 0 1 23 8.94M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/><line x1="1" y1="1" x2="23" y2="23" stroke="var(--color-error-stat)" stroke-width="2.5"/></svg>
+            </div>
+            <div class="stat-card__number" data-count="62">0%</div>
+            <p class="stat-card__text">of callers won't leave a voicemail</p>
+          </div>
+          <div class="stat-card" data-animate>
+            <div class="stat-card__icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-card__number" data-count="85">0%</div>
+            <p class="stat-card__text">of customers won't call back</p>
+          </div>
+          <div class="stat-card" data-animate>
+            <div class="stat-card__icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="stat-card__number" data-count="50" data-prefix="$" data-suffix="K+">$0K+</div>
+            <p class="stat-card__text">lost annually per business from missed calls</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="section how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section__label">How It Works</div>
+        <h2 class="section__title">Three steps to never<br>missing a call</h2>
+        <div class="steps-grid">
+          <div class="step" data-animate>
+            <div class="step__number">01</div>
+            <div class="step__icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.5 2l3 3-3 3" stroke="var(--color-accent)" stroke-width="2"/><path d="M17.5 5H14" stroke="var(--color-accent)" stroke-width="2"/></svg>
+            </div>
+            <h3 class="step__title">Connect your number</h3>
+            <p class="step__desc">Forward your existing business line to CallMate. Keep your current number — no changes for your customers.</p>
+          </div>
+          <div class="step" data-animate>
+            <div class="step__number">02</div>
+            <div class="step__icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3 class="step__title">Customise your AI</h3>
+            <p class="step__desc">Set business hours, FAQs, booking rules, and your preferred greeting. Your AI learns your business in minutes.</p>
+          </div>
+          <div class="step" data-animate>
+            <div class="step__number">03</div>
+            <div class="step__icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <h3 class="step__title">Never miss a call</h3>
+            <p class="step__desc">Your AI receptionist answers 24/7 in natural Australian English. You get summaries, transcripts, and booked appointments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURES ==================== -->
+    <section class="section features" id="features">
+      <div class="container">
+        <div class="section__label">Features</div>
+        <h2 class="section__title">Everything you need to<br>run a smarter front desk</h2>
+        <div class="features-grid">
+          <div class="feature-card" data-animate>
+            <div class="feature-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3 class="feature-card__title">24/7 Call Answering</h3>
+            <p class="feature-card__desc">Never miss a call — day, night, weekends, or public holidays. Your AI receptionist never sleeps.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <div class="feature-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3 class="feature-card__title">Appointment Booking</h3>
+            <p class="feature-card__desc">Syncs with your calendar and books appointments in real time. No double-bookings, no hassle.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <div class="feature-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3 class="feature-card__title">Call Summaries & Transcripts</h3>
+            <p class="feature-card__desc">Get instant summaries after every call. Full transcripts searchable in your dashboard.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <div class="feature-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <h3 class="feature-card__title">Custom Greeting & Voice</h3>
+            <p class="feature-card__desc">Tailor the greeting, tone, and personality to match your brand. Sounds natural, not robotic.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <div class="feature-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3 class="feature-card__title">SMS Follow-ups</h3>
+            <p class="feature-card__desc">Automatically send booking confirmations, directions, or follow-up messages via SMS after each call.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <div class="feature-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="feature-card__title">CRM Integration</h3>
+            <p class="feature-card__desc">Connect to your CRM, email, or tools via Zapier and webhooks. Automate your workflow end-to-end.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <div class="feature-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3 class="feature-card__title">Australian Phone Numbers</h3>
+            <p class="feature-card__desc">Get local Australian numbers or use your existing one. Your customers call a familiar number.</p>
+          </div>
+          <div class="feature-card" data-animate>
+            <div class="feature-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3 class="feature-card__title">Real-time Dashboard</h3>
+            <p class="feature-card__desc">Monitor calls, listen to recordings, read transcripts, and track performance — all from one screen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRICING ==================== -->
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section__label">Pricing</div>
+        <h2 class="section__title">Simple, transparent pricing</h2>
+        <p class="section__desc">14-day free trial on all plans. No credit card required.</p>
+        <div class="pricing-grid">
+          <div class="pricing-card" data-animate>
+            <div class="pricing-card__header">
+              <h3 class="pricing-card__name">Starter</h3>
+              <div class="pricing-card__price">
+                <span class="pricing-card__currency">$</span>
+                <span class="pricing-card__amount">79</span>
+                <span class="pricing-card__period">/mo</span>
+              </div>
+              <p class="pricing-card__desc">For solo operators and small teams</p>
+            </div>
+            <ul class="pricing-card__features" role="list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>100 calls per month</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>1 phone number</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Call summaries</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Custom greeting</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Email notifications</li>
+            </ul>
+            <a href="#cta" class="btn btn--outline btn--full">Start Free Trial</a>
+          </div>
+          <div class="pricing-card pricing-card--featured" data-animate>
+            <div class="pricing-card__badge">Most Popular</div>
+            <div class="pricing-card__header">
+              <h3 class="pricing-card__name">Professional</h3>
+              <div class="pricing-card__price">
+                <span class="pricing-card__currency">$</span>
+                <span class="pricing-card__amount">179</span>
+                <span class="pricing-card__period">/mo</span>
+              </div>
+              <p class="pricing-card__desc">For growing businesses</p>
+            </div>
+            <ul class="pricing-card__features" role="list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>500 calls per month</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>3 phone numbers</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Full transcripts</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Appointment booking</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>SMS follow-ups</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>CRM integration</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Priority support</li>
+            </ul>
+            <a href="#cta" class="btn btn--accent btn--full">Start Free Trial</a>
+          </div>
+          <div class="pricing-card" data-animate>
+            <div class="pricing-card__header">
+              <h3 class="pricing-card__name">Enterprise</h3>
+              <div class="pricing-card__price">
+                <span class="pricing-card__currency">$</span>
+                <span class="pricing-card__amount">349</span>
+                <span class="pricing-card__period">/mo</span>
+              </div>
+              <p class="pricing-card__desc">For established operations</p>
+            </div>
+            <ul class="pricing-card__features" role="list">
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Unlimited calls</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>10 phone numbers</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>API access</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Dedicated account manager</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Custom AI training</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Advanced analytics</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>SLA guarantee</li>
+            </ul>
+            <a href="#cta" class="btn btn--outline btn--full">Start Free Trial</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIALS ==================== -->
+    <section class="section testimonials" id="testimonials">
+      <div class="container">
+        <div class="section__label">Testimonials</div>
+        <h2 class="section__title">Trusted by Australian businesses</h2>
+        <div class="testimonials-grid">
+          <div class="testimonial-card" data-animate>
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-card__quote">"I was losing jobs left and right because I couldn't answer the phone while under a house fixing pipes. CallMate picks up every call now — I've booked 40% more jobs this quarter."</blockquote>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">MS</div>
+              <div>
+                <div class="testimonial-card__name">Matt Sullivan</div>
+                <div class="testimonial-card__role">Owner, Sullivan Plumbing — Canberra</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-animate>
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-card__quote">"Our front desk was overwhelmed. CallMate handles after-hours calls and appointment bookings seamlessly. Patients love that they can always get through."</blockquote>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">PN</div>
+              <div>
+                <div class="testimonial-card__name">Dr. Priya Nair</div>
+                <div class="testimonial-card__role">Principal Dentist, Bondi Dental Care — Sydney</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-animate>
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-card__quote">"In real estate, if you miss a call, that listing goes to someone else. CallMate has been a game-changer — it qualifies leads and books viewings while I'm at inspections."</blockquote>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">JC</div>
+              <div>
+                <div class="testimonial-card__name">James Chen</div>
+                <div class="testimonial-card__role">Senior Agent, Horizon Real Estate — Melbourne</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card" data-animate>
+            <div class="testimonial-card__stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote class="testimonial-card__quote">"Set it up in five minutes — not exaggerating. The AI sounds so natural that customers don't even realise they're not talking to a person. Best $179 I spend each month."</blockquote>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar">RK</div>
+              <div>
+                <div class="testimonial-card__name">Rachel Kim</div>
+                <div class="testimonial-card__role">Manager, Northside Auto Service — Brisbane</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section faq" id="faq">
+      <div class="container container--narrow">
+        <div class="section__label">FAQ</div>
+        <h2 class="section__title">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" data-animate>
+            <summary class="faq-item__question">
+              How does it work with my existing phone number?
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-item__answer">
+              <p>You simply set up call forwarding from your current business number to your CallMate number. When you can't answer, calls are automatically routed to your AI receptionist. Your customers keep calling the same number they always have — they won't notice any change.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-animate>
+            <summary class="faq-item__question">
+              Can the AI book appointments?
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-item__answer">
+              <p>Yes. CallMate integrates with Google Calendar, Outlook, and most popular booking systems. The AI checks your real-time availability and books appointments directly into your calendar. It also sends SMS confirmations to the caller automatically.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-animate>
+            <summary class="faq-item__question">
+              What does it sound like?
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-item__answer">
+              <p>CallMate uses advanced voice synthesis trained on Australian English speakers. It sounds natural, warm, and professional — not robotic or American. You can customise the voice style, speed, and personality to match your brand.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-animate>
+            <summary class="faq-item__question">
+              Is my data stored in Australia?
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-item__answer">
+              <p>Yes. All call recordings, transcripts, and customer data are stored on Australian servers (AWS Sydney region). We're fully compliant with the Australian Privacy Act and never share your data with third parties.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-animate>
+            <summary class="faq-item__question">
+              Can I customise the greeting?
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-item__answer">
+              <p>Absolutely. You write the greeting script, set the tone (formal, friendly, or somewhere in between), and define how the AI introduces itself. You can also set different greetings for business hours vs. after hours.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-animate>
+            <summary class="faq-item__question">
+              What happens if the AI can't answer a question?
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-item__answer">
+              <p>If the AI encounters a question outside its knowledge base, it politely takes the caller's details and promises a callback. You receive an instant notification with the caller's info and question so you can follow up quickly.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-animate>
+            <summary class="faq-item__question">
+              How long does setup take?
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-item__answer">
+              <p>Most businesses are up and running in under 5 minutes. Sign up, enter your business details, set your greeting, and activate call forwarding. Our setup wizard guides you through every step.</p>
+            </div>
+          </details>
+          <details class="faq-item" data-animate>
+            <summary class="faq-item__question">
+              Is there a lock-in contract?
+              <svg class="faq-item__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-item__answer">
+              <p>No. All plans are month-to-month with no lock-in contracts. You can upgrade, downgrade, or cancel at any time from your dashboard. We believe in earning your business every month.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA ==================== -->
+    <section class="section cta-section" id="cta">
+      <div class="container container--narrow">
+        <div class="cta-box">
+          <h2 class="cta-box__title">Ready to stop missing calls?</h2>
+          <p class="cta-box__desc">Join hundreds of Australian businesses using CallMate AI. Start your free 14-day trial — no credit card required.</p>
+          <form class="cta-form" id="ctaForm">
+            <div class="cta-form__row">
+              <input type="email" class="cta-form__input" placeholder="you@business.com.au" required aria-label="Email address">
+              <select class="cta-form__select" aria-label="Business type" required>
+                <option value="" disabled selected>Business type</option>
+                <option value="trades">Trades & Services</option>
+                <option value="medical">Medical & Dental</option>
+                <option value="realestate">Real Estate</option>
+                <option value="automotive">Automotive</option>
+                <option value="legal">Legal</option>
+                <option value="hospitality">Hospitality</option>
+                <option value="retail">Retail</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--accent btn--lg btn--full">Start Your Free 14-Day Trial</button>
+          </form>
+          <p class="cta-box__note">No credit card required · Cancel anytime · Australian support</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRIVACY POLICY ==================== -->
+    <section class="legal-section" id="privacy">
+      <div class="legal-content">
+        <h2 class="legal-title">Privacy Policy</h2>
+        <p class="legal-effective">Effective date: 1 March 2026</p>
+
+        <h3>1. Introduction</h3>
+        <p>CallMate AI Pty Ltd (ABN pending) ("CallMate AI", "we", "us", or "our") operates the callmate.ai website and the CallMate AI voice receptionist platform. We are committed to protecting the privacy of our users and their customers in accordance with the <strong>Australian Privacy Act 1988 (Cth)</strong> and the Australian Privacy Principles (APPs).</p>
+        <p>This Privacy Policy explains how we collect, use, store, disclose, and protect personal information when you use our services.</p>
+
+        <h3>2. Information We Collect</h3>
+        <p>We collect the following types of personal information:</p>
+        <ul>
+          <li><strong>Account information:</strong> Your name, email address, business name, phone number, and billing details when you register for a CallMate AI account.</li>
+          <li><strong>Call recordings:</strong> Audio recordings of calls handled by your AI receptionist, stored to provide call playback, quality assurance, and AI improvement.</li>
+          <li><strong>Call transcripts:</strong> Automated text transcriptions of each call for your review in the dashboard.</li>
+          <li><strong>Customer contact information:</strong> Phone numbers, names, and other details provided by callers during conversations with your AI receptionist.</li>
+          <li><strong>Appointment data:</strong> Booking details, calendar availability, and scheduling information synced with your calendar provider.</li>
+          <li><strong>Usage data:</strong> Information about how you interact with our platform, including login activity, dashboard usage, feature engagement, and call volumes.</li>
+          <li><strong>Cookies and tracking data:</strong> We use cookies, web beacons, and similar technologies to improve your experience, analyse site traffic, and personalise content. See Section 9 for details.</li>
+        </ul>
+
+        <h3>3. How We Use Your Information</h3>
+        <p>We use personal information for the following purposes:</p>
+        <ul>
+          <li><strong>Service delivery:</strong> To operate the AI voice receptionist, answer calls, book appointments, send SMS follow-ups, and provide call summaries and transcripts.</li>
+          <li><strong>Account management:</strong> To create and manage your account, process payments, and communicate with you about your subscription.</li>
+          <li><strong>Analytics and improvement:</strong> To analyse usage patterns, monitor service performance, and improve the accuracy and quality of our AI models.</li>
+          <li><strong>Customer support:</strong> To respond to your enquiries, troubleshoot issues, and provide technical assistance.</li>
+          <li><strong>Legal compliance:</strong> To meet our obligations under Australian law, including the Privacy Act 1988 and relevant telecommunications regulations.</li>
+        </ul>
+
+        <h3>4. Data Storage and Security</h3>
+        <p>All call recordings, transcripts, and customer data are stored on servers located in <strong>Australia (AWS Sydney region, ap-southeast-2)</strong>. We use industry-standard security measures including encryption in transit (TLS 1.2+) and at rest (AES-256), access controls, and regular security audits.</p>
+        <p>Our database infrastructure is hosted on <strong>Supabase</strong> with data residency in Australia. We implement role-based access controls and audit logging to protect your information.</p>
+
+        <h3>5. Third-Party Service Providers</h3>
+        <p>We share personal information with the following third-party processors, solely for the purpose of delivering our services:</p>
+        <ul>
+          <li><strong>Vapi / Bland AI:</strong> Voice AI providers that power the conversational AI capabilities of your receptionist.</li>
+          <li><strong>Twilio / Vonage:</strong> Telecommunications providers that handle phone call routing and SMS delivery.</li>
+          <li><strong>Supabase:</strong> Database and authentication infrastructure provider (Australian data region).</li>
+          <li><strong>Stripe:</strong> Payment processing provider for subscription billing. Stripe is PCI DSS Level 1 certified.</li>
+          <li><strong>Amazon Web Services (AWS):</strong> Cloud infrastructure provider (Sydney region).</li>
+        </ul>
+        <p>Each third-party provider is bound by contractual obligations to protect personal information and only process it for the purposes we specify.</p>
+
+        <h3>6. Data Retention</h3>
+        <p>We retain your personal information for the following periods:</p>
+        <ul>
+          <li><strong>Account data:</strong> Retained while your account is active, and for 30 days after account deletion to allow for reactivation.</li>
+          <li><strong>Call recordings:</strong> Retained for 90 days from the date of the call, unless you delete them earlier from your dashboard.</li>
+          <li><strong>Call transcripts:</strong> Retained for the duration of your active subscription, and deleted within 30 days of account cancellation.</li>
+          <li><strong>Billing records:</strong> Retained for 7 years to comply with Australian tax and accounting requirements.</li>
+          <li><strong>Usage analytics:</strong> Aggregated and anonymised data may be retained indefinitely for service improvement.</li>
+        </ul>
+
+        <h3>7. Your Rights</h3>
+        <p>Under the Australian Privacy Principles, you have the right to:</p>
+        <ul>
+          <li><strong>Access:</strong> Request a copy of the personal information we hold about you.</li>
+          <li><strong>Correction:</strong> Request correction of any inaccurate, incomplete, or out-of-date personal information.</li>
+          <li><strong>Deletion:</strong> Request deletion of your personal information, subject to our legal obligations to retain certain records.</li>
+          <li><strong>Complaint:</strong> Lodge a complaint if you believe we have handled your personal information in breach of the Privacy Act.</li>
+        </ul>
+        <p>To exercise any of these rights, contact us at <a href="mailto:hello@callmate.ai">hello@callmate.ai</a>. We will respond to your request within 30 days.</p>
+
+        <h3>8. AI Disclosure</h3>
+        <p>CallMate AI uses artificial intelligence to answer phone calls on behalf of your business. Callers interact with an AI-powered voice agent, not a human operator. In compliance with Australian Communications and Media Authority (ACMA) guidelines, we recommend that your AI greeting discloses that the caller is speaking with an AI assistant.</p>
+
+        <h3>9. Cookies and Tracking</h3>
+        <p>Our website uses the following types of cookies:</p>
+        <ul>
+          <li><strong>Essential cookies:</strong> Required for the website and dashboard to function correctly (e.g., authentication, session management).</li>
+          <li><strong>Analytics cookies:</strong> Help us understand how visitors interact with our website so we can improve it.</li>
+          <li><strong>Functional cookies:</strong> Remember your preferences such as theme settings and language.</li>
+        </ul>
+        <p>You can control cookies through your browser settings. Disabling essential cookies may affect the functionality of the platform.</p>
+
+        <h3>10. Changes to This Policy</h3>
+        <p>We may update this Privacy Policy from time to time. We will notify you of material changes by email or by posting a prominent notice on our website. Continued use of the service after changes constitutes acceptance of the updated policy.</p>
+
+        <h3>11. Complaints</h3>
+        <p>If you are not satisfied with our response to a privacy complaint, you may lodge a complaint with the <strong>Office of the Australian Information Commissioner (OAIC)</strong>:</p>
+        <ul>
+          <li>Website: <a href="https://www.oaic.gov.au" target="_blank" rel="noopener noreferrer">www.oaic.gov.au</a></li>
+          <li>Phone: 1300 363 992</li>
+          <li>Email: enquiries@oaic.gov.au</li>
+        </ul>
+
+        <h3>12. Contact Us</h3>
+        <p>For any questions about this Privacy Policy or our data practices, please contact:</p>
+        <p>
+          CallMate AI Pty Ltd<br>
+          Canberra, ACT, Australia<br>
+          Email: <a href="mailto:hello@callmate.ai">hello@callmate.ai</a>
+        </p>
+
+        <a href="#hero" class="legal-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to top
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== TERMS OF SERVICE ==================== -->
+    <section class="legal-section" id="terms">
+      <div class="legal-content">
+        <h2 class="legal-title">Terms of Service</h2>
+        <p class="legal-effective">Effective date: 1 March 2026</p>
+
+        <h3>1. Agreement to Terms</h3>
+        <p>These Terms of Service ("Terms") constitute a legally binding agreement between you ("you" or "Customer") and <strong>CallMate AI Pty Ltd</strong> (ABN pending) ("CallMate AI", "we", "us", or "our"), located in Canberra, ACT, Australia. By accessing or using the CallMate AI platform at callmate.ai, you agree to be bound by these Terms.</p>
+        <p>If you are entering into these Terms on behalf of a business or other legal entity, you represent that you have the authority to bind that entity.</p>
+
+        <h3>2. Service Description</h3>
+        <p>CallMate AI provides an AI-powered voice receptionist service ("Service") designed for Australian small and medium businesses. The Service includes:</p>
+        <ul>
+          <li>Automated call answering using artificial intelligence voice agents.</li>
+          <li>Call recording, transcription, and summary generation.</li>
+          <li>Appointment booking and calendar synchronisation.</li>
+          <li>SMS follow-up messaging.</li>
+          <li>A web-based dashboard for managing calls, settings, and analytics.</li>
+        </ul>
+        <p><strong>AI Disclosure:</strong> The Service uses artificial intelligence to conduct phone conversations. Callers interact with an AI agent, not a human. You acknowledge that AI responses may occasionally be inaccurate and agree to review call outcomes regularly.</p>
+
+        <h3>3. Account Terms</h3>
+        <ul>
+          <li>You must be at least 18 years of age to create an account.</li>
+          <li>You must provide accurate and complete information during registration.</li>
+          <li>You are responsible for maintaining the security of your account credentials.</li>
+          <li>You are responsible for all activity that occurs under your account.</li>
+          <li>You must notify us immediately at <a href="mailto:hello@callmate.ai">hello@callmate.ai</a> if you become aware of any unauthorised access.</li>
+          <li>One person or legal entity may not maintain more than one free trial.</li>
+        </ul>
+
+        <h3>4. Acceptable Use</h3>
+        <p>You agree not to use the Service to:</p>
+        <ul>
+          <li>Violate any applicable Australian or international law or regulation.</li>
+          <li>Engage in telemarketing, robocalling, spam, or unsolicited communications.</li>
+          <li>Impersonate a human when legally required to disclose AI usage.</li>
+          <li>Handle calls related to emergency services (000) or crisis situations as a substitute for human operators.</li>
+          <li>Transmit or store content that is unlawful, defamatory, threatening, or otherwise objectionable.</li>
+          <li>Attempt to reverse-engineer, decompile, or extract the AI models or underlying technology.</li>
+          <li>Exceed fair usage limits or abuse the platform's resources in a manner that degrades service for other users.</li>
+        </ul>
+        <p>We reserve the right to suspend or terminate accounts that violate this acceptable use policy.</p>
+
+        <h3>5. Pricing and Payment</h3>
+        <p>CallMate AI offers the following subscription plans, billed monthly in Australian Dollars (AUD):</p>
+        <ul>
+          <li><strong>Starter:</strong> $79 AUD/month — 100 calls, 1 phone number.</li>
+          <li><strong>Professional:</strong> $179 AUD/month — 500 calls, 3 phone numbers, appointment booking, SMS follow-ups.</li>
+          <li><strong>Enterprise:</strong> $349 AUD/month — Unlimited calls, 10 phone numbers, API access, dedicated account manager.</li>
+        </ul>
+        <p>All plans include a <strong>14-day free trial</strong>. No credit card is required to start a trial. After the trial period, your selected plan will begin billing unless you cancel.</p>
+        <p>Prices are inclusive of GST where applicable. We reserve the right to change pricing with 30 days' written notice.</p>
+        <p>Payments are processed securely by <strong>Stripe</strong>. By providing payment information, you authorise us to charge your nominated payment method on each billing cycle.</p>
+
+        <h3>6. Cancellation and Refunds</h3>
+        <p>All plans are <strong>month-to-month with no lock-in contracts</strong>. You may cancel your subscription at any time from your dashboard.</p>
+        <ul>
+          <li>Cancellation takes effect at the end of your current billing period.</li>
+          <li>You will retain access to the Service until the end of the paid period.</li>
+          <li>We do not provide pro-rata refunds for partial months.</li>
+          <li>If you believe you have been incorrectly charged, contact us at <a href="mailto:hello@callmate.ai">hello@callmate.ai</a> within 14 days of the charge and we will review your case.</li>
+        </ul>
+
+        <h3>7. Service Level</h3>
+        <p>We target <strong>99.9% uptime</strong> for the CallMate AI platform, measured monthly. This excludes scheduled maintenance windows (announced at least 48 hours in advance) and circumstances beyond our reasonable control.</p>
+        <p>In the event of a service outage exceeding 4 consecutive hours, Enterprise plan customers may request a service credit proportional to the downtime experienced.</p>
+        <p>We do not guarantee uninterrupted or error-free operation. AI voice responses may occasionally contain inaccuracies.</p>
+
+        <h3>8. Intellectual Property</h3>
+        <p>All intellectual property in the CallMate AI platform — including but not limited to software, AI models, design, branding, documentation, and trademarks — remains the exclusive property of CallMate AI Pty Ltd.</p>
+        <p>You retain ownership of your business content, call data, and customer information. By using the Service, you grant us a limited licence to process this data solely for the purpose of delivering the Service.</p>
+
+        <h3>9. Limitation of Liability</h3>
+        <p>To the maximum extent permitted by law:</p>
+        <ul>
+          <li>CallMate AI is not liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the Service.</li>
+          <li>Our total liability for any claim arising from or related to the Service is limited to the amount you paid us in the 12 months preceding the claim.</li>
+          <li>We are not liable for losses caused by AI inaccuracies, missed calls due to telecommunications failures, or third-party service outages.</li>
+        </ul>
+
+        <h3>10. Australian Consumer Law</h3>
+        <p>Nothing in these Terms excludes, restricts, or modifies any consumer guarantee, right, or remedy conferred by the <strong>Australian Consumer Law</strong> (Schedule 2 of the Competition and Consumer Act 2010) or any other applicable law that cannot be excluded, restricted, or modified by agreement.</p>
+        <p>If the Australian Consumer Law applies to you as a consumer, our liability for a failure to comply with a consumer guarantee is limited (where permitted) to supplying the services again or paying the cost of having them supplied again.</p>
+
+        <h3>11. AI and Telecommunications Compliance</h3>
+        <p>You acknowledge that the Service uses AI to conduct voice conversations. In accordance with Australian Communications and Media Authority (ACMA) requirements and industry best practices:</p>
+        <ul>
+          <li>You agree to configure your AI greeting to disclose that the caller is speaking with an AI assistant.</li>
+          <li>You are responsible for ensuring your use of the Service complies with the Telecommunications Act 1997, the Do Not Call Register Act 2006, and the Spam Act 2003.</li>
+          <li>CallMate AI will cooperate with ACMA investigations where required by law.</li>
+        </ul>
+
+        <h3>12. Governing Law</h3>
+        <p>These Terms are governed by the laws of the <strong>Australian Capital Territory, Australia</strong>. Any disputes arising from or related to these Terms shall be subject to the exclusive jurisdiction of the courts of the ACT and the Federal Court of Australia.</p>
+
+        <h3>13. Modifications to Terms</h3>
+        <p>We may update these Terms from time to time. We will provide at least 30 days' notice of material changes by email or by posting a notice on the platform. Your continued use of the Service after the effective date of any changes constitutes your acceptance of the updated Terms.</p>
+        <p>If you do not agree to the revised Terms, you may cancel your account before the changes take effect.</p>
+
+        <h3>14. General Provisions</h3>
+        <ul>
+          <li><strong>Entire Agreement:</strong> These Terms, together with our Privacy Policy, constitute the entire agreement between you and CallMate AI.</li>
+          <li><strong>Severability:</strong> If any provision of these Terms is found to be unenforceable, the remaining provisions will continue in full force and effect.</li>
+          <li><strong>Waiver:</strong> Our failure to enforce any right or provision of these Terms will not constitute a waiver of that right or provision.</li>
+          <li><strong>Assignment:</strong> You may not assign your rights under these Terms without our prior written consent. We may assign our rights to an affiliate or successor entity.</li>
+        </ul>
+
+        <h3>15. Contact Us</h3>
+        <p>For any questions about these Terms, please contact:</p>
+        <p>
+          CallMate AI Pty Ltd<br>
+          Canberra, ACT, Australia<br>
+          Email: <a href="mailto:hello@callmate.ai">hello@callmate.ai</a>
+        </p>
+
+        <a href="#hero" class="legal-back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Back to top
+        </a>
+      </div>
+    </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="#" class="logo logo--footer" aria-label="CallMate AI Home">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="36" height="36" rx="8" fill="var(--color-primary)"/>
+              <path d="M9 13a3 3 0 013-3h2.5a3 3 0 013 3v10a3 3 0 01-3 3H12a3 3 0 01-3-3V13z" fill="var(--color-accent)"/>
+              <path d="M22 11c3.5 0 6 3 6 7s-2.5 7-6 7" stroke="var(--color-accent)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <path d="M22 14.5c1.8 0 3 1.5 3 3.5s-1.2 3.5-3 3.5" stroke="var(--color-accent)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <span class="logo__text">CallMate <span class="logo__ai">AI</span></span>
+          </a>
+          <p class="footer__tagline">Your AI receptionist. Never miss a call again.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer navigation">
+          <div class="footer__col">
+            <h4 class="footer__heading">Product</h4>
+            <ul role="list">
+              <li><a href="#features">Features</a></li>
+              <li><a href="#pricing">Pricing</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#how-it-works">How It Works</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__heading">Company</h4>
+            <ul role="list">
+              <li><a href="#" target="_blank" rel="noopener noreferrer">Contact</a></li>
+              <li><a href="#privacy">Privacy Policy</a></li>
+              <li><a href="#terms">Terms of Service</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>Australian-owned and operated. Built in Canberra. ABN 00 000 000 000.</p>
+        <p><a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
