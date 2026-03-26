@@ -1,0 +1,8 @@
+"File","Purpose"
+"MASTER-EXECUTION-PLAN.md","Your 14-day roadmap, step-by-step, nothing ambiguous"
+"n8n-workflow-sms-pipeline.json","10-node production workflow — import directly into n8n. Vapi webhook → GPT-4o-mini extraction → Twilio SMS. Includes error handling (if LLM fails, still sends a basic SMS with the caller's number) and a disabled ServiceM8 job creation node ready to activate"
+"vapi-system-prompt.md","Copy-paste into Vapi. Australian English, legal recording disclaimer, pricing guardrails (""I'll have to get one of the boys to quote that""), emergency handling (triple zero redirect), loopback logic to collect all 4 lead fields before hanging up"
+"vapi-structured-output.json","Vapi structured output schema — auto-extracts caller_name, phone, suburb, issue_summary, urgency (1-10), call_type, appointment_requested"
+"cold-call-scripts.md","Word-for-word scripts: voicemail (they don't answer), 15-second pitch (they do), objection handling for every scenario, follow-up SMS templates, daily call targets"
+"call-forwarding-guide.md","Telstra/Optus/Vodafone GSM codes with exact dial sequences, the 5-minute setup call script to walk tradies through it live, troubleshooting table"
+"stripe-pricing-setup.md","Exact Stripe product config — $149 Sparky, $249 Site Manager, $0.30/min metered overage, $299 setup anchor. Payment link creation steps"

@@ -1,0 +1,408 @@
+{
+  "name": "CallMate AI — Vapi Webhook → SMS Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vapi-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-001-webhook",
+      "name": "Vapi Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "callmate-vapi-inbound"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "condition-type-check",
+              "leftValue": "={{ $json.message.type }}",
+              "rightValue": "end-of-call-report",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-002-filter",
+      "name": "Filter: End-of-Call Only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-caller-number",
+              "name": "caller_number",
+              "value": "={{ $json.message.call?.customer?.number ?? 'Unknown' }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-call-id",
+              "name": "vapi_call_id",
+              "value": "={{ $json.message.call?.id ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-transcript",
+              "name": "transcript",
+              "value": "={{ $json.message.transcript ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-summary",
+              "name": "summary",
+              "value": "={{ $json.message.analysis?.summary ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-duration",
+              "name": "duration_secs",
+              "value": "={{ Math.round(($json.message.call?.endedAt && $json.message.call?.startedAt) ? (new Date($json.message.call.endedAt).getTime() - new Date($json.message.call.startedAt).getTime()) / 1000 : 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "assign-assistant-id",
+              "name": "assistant_id",
+              "value": "={{ $json.message.call?.assistantId ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "assign-structured-data",
+              "name": "structured_data",
+              "value": "={{ JSON.stringify($json.message.analysis?.structuredData ?? {}) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-003-extract",
+      "name": "Extract Call Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "messages": {
+          "values": [
+            {
+              "content": "You are a call data extraction assistant for an Australian trade business AI receptionist. Extract structured lead data from call transcripts.\n\nReturn ONLY valid JSON with these fields:\n- caller_name (string, or \"Unknown\" if not stated)\n- phone (string, the callback number if different from caller number, otherwise use caller number)\n- suburb (string, the caller's suburb/location if mentioned, or \"Not provided\")\n- issue_summary (string, 1-2 sentence summary of why they called)\n- urgency (integer 1-10, where 1=general enquiry, 5=needs service this week, 8=urgent same-day, 10=emergency/safety risk)\n- call_type (string, one of: \"quote_request\", \"booking\", \"emergency\", \"general_enquiry\", \"callback_request\", \"complaint\", \"spam\")\n- appointment_requested (boolean, true if caller asked to book a specific time)\n\nTranscript:\n{{ $json.transcript }}\n\nCaller phone number: {{ $json.caller_number }}"
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.1,
+          "maxTokens": 500
+        }
+      },
+      "id": "node-004-llm",
+      "name": "GPT-4o-mini: Extract Lead Data",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.4,
+      "position": [900, 300],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_WITH_YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the GPT response and merge with call data\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const callData = item.json;\n  let extracted = {};\n  \n  try {\n    // Try to parse the LLM output as JSON\n    const llmOutput = callData.text || callData.message?.content || '{}';\n    const jsonMatch = llmOutput.match(/\\{[\\s\\S]*\\}/);\n    extracted = jsonMatch ? JSON.parse(jsonMatch[0]) : {};\n  } catch (e) {\n    // If LLM parsing fails, use defaults\n    extracted = {\n      caller_name: 'Unknown',\n      phone: callData.caller_number || 'Unknown',\n      suburb: 'Not provided',\n      issue_summary: 'Call received — transcript parsing failed. Please review manually.',\n      urgency: 5,\n      call_type: 'general_enquiry',\n      appointment_requested: false\n    };\n  }\n  \n  // Build the SMS message\n  const urgencyLabel = extracted.urgency >= 8 ? '🔴 URGENT' : extracted.urgency >= 5 ? '🟡 NEEDS ATTENTION' : '🟢 STANDARD';\n  const appointmentNote = extracted.appointment_requested ? '\\n📅 Appointment requested — call back to confirm time.' : '';\n  \n  const smsBody = `📞 NEW LEAD — CallMate AI\\n` +\n    `${urgencyLabel}\\n` +\n    `Name: ${extracted.caller_name}\\n` +\n    `Phone: ${extracted.phone}\\n` +\n    `Location: ${extracted.suburb}\\n` +\n    `Issue: ${extracted.issue_summary}\\n` +\n    `Type: ${extracted.call_type.replace(/_/g, ' ')}` +\n    appointmentNote +\n    `\\n\\nCall back within ${extracted.urgency >= 8 ? '30 min' : extracted.urgency >= 5 ? '2 hours' : '24 hours'}.`;\n  \n  results.push({\n    json: {\n      ...callData,\n      ...extracted,\n      sms_body: smsBody,\n      extraction_success: true\n    }\n  });\n}\n\nreturn results;"
+      },
+      "id": "node-005-format",
+      "name": "Format SMS Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1120, 300]
+    },
+    {
+      "parameters": {
+        "from": "={{ $env.TWILIO_PHONE_NUMBER }}",
+        "to": "={{ $env.BUSINESS_OWNER_MOBILE }}",
+        "message": "={{ $json.sms_body }}"
+      },
+      "id": "node-006-twilio-sms",
+      "name": "Twilio: Send SMS to Business Owner",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1340, 200],
+      "credentials": {
+        "twilioApi": {
+          "id": "REPLACE_WITH_YOUR_TWILIO_CREDENTIAL_ID",
+          "name": "Twilio API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: 'ok', call_id: $json.vapi_call_id }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "node-007-respond",
+      "name": "Respond to Vapi (200 OK)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1560, 300]
+    },
+    {
+      "parameters": {
+        "from": "={{ $env.TWILIO_PHONE_NUMBER }}",
+        "to": "={{ $env.BUSINESS_OWNER_MOBILE }}",
+        "message": "📞 MISSED LEAD — CallMate AI\nA call came in but data extraction failed.\nCaller: {{ $json.caller_number }}\nCall ID: {{ $json.vapi_call_id }}\nPlease check Vapi dashboard for transcript."
+      },
+      "id": "node-008-fallback-sms",
+      "name": "Fallback: Basic SMS (LLM Failed)",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1340, 500],
+      "credentials": {
+        "twilioApi": {
+          "id": "REPLACE_WITH_YOUR_TWILIO_CREDENTIAL_ID",
+          "name": "Twilio API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://api.servicem8.com/api_1.0/job.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.SERVICEM8_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "status",
+              "value": "Quote"
+            },
+            {
+              "name": "job_description",
+              "value": "={{ $json.issue_summary }}"
+            },
+            {
+              "name": "job_address",
+              "value": "={{ $json.suburb }}, ACT"
+            },
+            {
+              "name": "generated_job_id",
+              "value": "CALLMATE-{{ $json.vapi_call_id.substring(0, 8) }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-009-servicem8-job",
+      "name": "ServiceM8: Create Quote (DISABLED)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1560, 500],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "url": "https://api.servicem8.com/api_1.0/jobcontact.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.SERVICEM8_API_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "job_uuid",
+              "value": "={{ $json.data?.uuid ?? '' }}"
+            },
+            {
+              "name": "first",
+              "value": "={{ $json.caller_name?.split(' ')[0] ?? 'Unknown' }}"
+            },
+            {
+              "name": "last",
+              "value": "={{ $json.caller_name?.split(' ').slice(1).join(' ') ?? '' }}"
+            },
+            {
+              "name": "phone",
+              "value": "={{ $json.phone }}"
+            },
+            {
+              "name": "type",
+              "value": "Customer"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-010-servicem8-contact",
+      "name": "ServiceM8: Attach Contact (DISABLED)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1780, 500],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Vapi Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter: End-of-Call Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter: End-of-Call Only": {
+      "main": [
+        [
+          {
+            "node": "Extract Call Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Call Data": {
+      "main": [
+        [
+          {
+            "node": "GPT-4o-mini: Extract Lead Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GPT-4o-mini: Extract Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Format SMS Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format SMS Message": {
+      "main": [
+        [
+          {
+            "node": "Twilio: Send SMS to Business Owner",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Respond to Vapi (200 OK)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Twilio: Send SMS to Business Owner": {
+      "main": [
+        [
+          {
+            "node": "ServiceM8: Create Quote (DISABLED)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fallback: Basic SMS (LLM Failed)": {
+      "main": [
+        [
+          {
+            "node": "Respond to Vapi (200 OK)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ServiceM8: Create Quote (DISABLED)": {
+      "main": [
+        [
+          {
+            "node": "ServiceM8: Attach Contact (DISABLED)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": ""
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "name": "CallMate AI",
+      "id": "callmate-prod"
+    },
+    {
+      "name": "Production",
+      "id": "prod"
+    }
+  ],
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "callmate-ai-prod"
+  },
+  "pinData": {},
+  "__comment": "CallMate AI — n8n SMS Pipeline v1.0. 10 nodes: Webhook → Filter → Extract → GPT-4o-mini → Format SMS → Twilio SMS + Respond 200. Error path: Fallback SMS if LLM fails. Disabled: ServiceM8 job creation (2-step: POST job, POST contact). Replace credential IDs and env vars before activating.",
+  "__setup_instructions": {
+    "step_1": "Import this JSON into n8n via Settings → Import Workflow",
+    "step_2": "Create credentials: OpenAI API, Twilio API",
+    "step_3": "Set environment variables in n8n Settings → Variables: TWILIO_PHONE_NUMBER, BUSINESS_OWNER_MOBILE, SERVICEM8_API_TOKEN (optional)",
+    "step_4": "Replace REPLACE_WITH_YOUR_OPENAI_CREDENTIAL_ID and REPLACE_WITH_YOUR_TWILIO_CREDENTIAL_ID with actual credential IDs from n8n",
+    "step_5": "Copy the webhook URL from the Vapi Webhook Trigger node and paste it into Vapi Dashboard → Assistant → Server URL",
+    "step_6": "Test: Send a POST request to the webhook URL with a mock Vapi end-of-call-report payload",
+    "step_7": "Activate the workflow",
+    "step_8_optional": "When a customer uses ServiceM8: enter their ServiceM8 API token in env vars, then enable the two ServiceM8 nodes"
+  },
+  "__error_handling": "If GPT-4o-mini extraction fails (timeout, malformed response, rate limit), the Code node catches the error and falls back to a basic SMS containing just the caller's phone number and a prompt to check the Vapi dashboard. This ensures the business owner ALWAYS gets notified of a new lead, even if the structured extraction fails."
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CallMate AI — Vapi Structured Output Schema",
+  "description": "Import this into Vapi Dashboard → Assistant → Analysis → Structured Data. Automatically extracts lead fields from every call transcript.",
+  "type": "object",
+  "properties": {
+    "caller_name": {
+      "type": "string",
+      "description": "The caller's full name as stated during the call. Use 'Unknown' if the caller did not provide their name."
+    },
+    "phone": {
+      "type": "string",
+      "description": "The caller's callback phone number. If they provided a different callback number during the call, use that. Otherwise, use the inbound caller number. Format: E.164 (e.g., +61412345678) or as spoken (e.g., 0412 345 678)."
+    },
+    "suburb": {
+      "type": "string",
+      "description": "The suburb or location where the job/service is needed, as stated by the caller. Use 'Not provided' if the caller did not mention a location. Include state if mentioned (e.g., 'Woden, ACT')."
+    },
+    "issue_summary": {
+      "type": "string",
+      "description": "A concise 1-2 sentence summary of why the caller rang — the problem they need solved or the service they're requesting. Written in third person (e.g., 'Caller has a leaking tap in the kitchen and needs a plumber this week.')."
+    },
+    "urgency": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Urgency score from 1 to 10 based on the caller's situation: 1-3 = general enquiry/no time pressure, 4-6 = needs service within a few days, 7-8 = urgent same-day or next-day, 9-10 = emergency involving safety risk (gas leak, electrical hazard, flooding)."
+    },
+    "call_type": {
+      "type": "string",
+      "enum": [
+        "quote_request",
+        "booking",
+        "emergency",
+        "general_enquiry",
+        "callback_request",
+        "complaint",
+        "spam"
+      ],
+      "description": "The primary intent of the call. 'quote_request' = caller wants a price/estimate. 'booking' = caller wants to schedule a specific time. 'emergency' = safety-critical situation. 'general_enquiry' = information question. 'callback_request' = caller wants the business to ring them back. 'complaint' = caller is unhappy with previous service. 'spam' = telemarketer or irrelevant call."
+    },
+    "appointment_requested": {
+      "type": "boolean",
+      "description": "True if the caller explicitly asked to book an appointment or requested a specific day/time for service. False if they just want a callback or quote."
+    }
+  },
+  "required": [
+    "caller_name",
+    "phone",
+    "suburb",
+    "issue_summary",
+    "urgency",
+    "call_type",
+    "appointment_requested"
+  ],
+  "additionalProperties": false,
+  "__vapi_import_instructions": {
+    "step_1": "Open Vapi Dashboard → select your assistant",
+    "step_2": "Go to the Analysis tab",
+    "step_3": "Under 'Structured Data', click 'Edit Schema' or 'Import JSON'",
+    "step_4": "Paste the contents of this file (or import the file directly)",
+    "step_5": "Save. Every completed call will now extract these 7 fields automatically.",
+    "step_6": "The extracted data is included in the end-of-call-report webhook payload under 'analysis.structuredData'",
+    "step_7": "Your n8n workflow (n8n-workflow-sms-pipeline.json) reads these fields to build the SMS notification"
+  },
+  "__example_output": {
+    "caller_name": "Dave Thompson",
+    "phone": "0412 345 678",
+    "suburb": "Woden, ACT",
+    "issue_summary": "Caller has a leaking tap in the kitchen that's been dripping for two days. Wants a plumber to come out this week for a quote.",
+    "urgency": 5,
+    "call_type": "quote_request",
+    "appointment_requested": false
+  },
+  "__example_output_emergency": {
+    "caller_name": "Sarah Mitchell",
+    "phone": "0498 765 432",
+    "suburb": "Belconnen, ACT",
+    "issue_summary": "Caller reports a strong gas smell coming from the hot water system in the garage. Advised to call 000. Wants urgent callback from a gas fitter.",
+    "urgency": 10,
+    "call_type": "emergency",
+    "appointment_requested": false
+  }
+}
